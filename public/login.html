@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0a6362" />
+  <title>Sign In — Aavas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="flag-stripe" aria-hidden="true"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-text">Aavas</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Explore Stays</a>
+        <a href="landlord-login.html" class="btn btn-outline btn-sm">Landlord Login</a>
+        <a href="admin.html" class="btn btn-outline btn-sm">Admin Console</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="auth-layout container">
+    <aside class="auth-showcase">
+      <span class="showcase-pill">Welcome Back to Aavas</span>
+      <h1>Pick up right where you left off.</h1>
+      <p>
+        Your shortlist, your visit times and your deposits are all where you left them.
+      </p>
+    </aside>
+
+    <section class="auth-card">
+      <div class="auth-card-header">
+        <span class="role-tag role-user">User Sign In</span>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Use your username, mobile number or email.</p>
+      </div>
+
+      <div id="user-login-alert" class="auth-alert" style="display: none;"></div>
+
+      <form id="user-login-form" class="stacked-form">
+        <div class="form-group">
+          <label for="user-login-id">Username, Mobile or Email</label>
+          <input type="text" id="user-login-id" autocomplete="username" placeholder="Username, email or 98XXXXXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="user-login-pass">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="user-login-pass" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pass" data-target="user-login-pass">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In</button>
+      </form>
+
+      <div class="auth-divider"><span>New to Aavas?</span></div>
+      <a href="signup.html" class="btn btn-outline btn-full">Create a Free User Account</a>
+
+      <p class="auth-switch-note">
+        Property owner? <a href="landlord-login.html" class="text-link">Landlord Login</a> •
+        Staff? <a href="admin.html" class="text-link">Admin Console</a>
+      </p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

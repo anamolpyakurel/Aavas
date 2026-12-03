@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0a6362" />
+  <title>Aavas — Hostels, Flats & Rooms in Kathmandu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#view-explore">Skip to content</a>
+  <div class="flag-stripe" aria-hidden="true"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" id="nav-brand">
+        <span class="brand-text">Aavas</span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-view="explore" id="tab-explore">Explore</button>
+        <button class="nav-tab" data-view="saved" id="tab-saved">
+          Saved <span class="pill-count pill-muted" id="saved-count">0</span>
+        </button>
+        <button class="nav-tab" data-view="bookings" id="tab-bookings">
+          Bookings <span class="pill-count" id="booking-count">0</span>
+        </button>
+        <button class="nav-tab" data-view="landlord" id="tab-landlord">Landlord Hub</button>
+      </nav>
+
+      <div class="nav-actions" id="nav-auth-area">
+        <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: EXPLORE MARKETPLACE -->
+  <main id="view-explore" class="view-section active">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+        <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="dot-live"></span>
+          Direct from Kathmandu owners • Zero broker commission
+        </div>
+        <h1>Find a place that feels like home in Kathmandu.</h1>
+        <p class="hero-lead">
+          Browse verified hostels, sunny 1BHK/2BHK flats, and quiet rooms across the Valley. Visit in person first, and hold your deposit safely in eSewa escrow until you get the keys.
+        </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 360 300" role="img">
+            <circle cx="270" cy="60" r="26" fill="#f2a93b"/>
+            <path d="M0 230 L70 160 L130 205 L200 140 L280 210 L360 170 V300 H0Z" fill="#1d4452"/>
+            <path d="M0 255 L90 205 L170 245 L250 195 L360 250 V300 H0Z" fill="#163744"/>
+            <path d="M180 38 V70" stroke="#f2a93b" stroke-width="3"/>
+            <path d="M180 70 L196 100 H164Z" fill="#f2a93b"/>
+            <rect x="162" y="100" width="36" height="22" fill="#fff"/>
+            <path d="M120 215 Q120 130 180 122 Q240 130 240 215Z" fill="#f4f7f6"/>
+            <rect x="110" y="215" width="140" height="14" rx="3" fill="#dfe9e7"/>
+            <rect x="96" y="229" width="168" height="16" rx="3" fill="#c9d9d6"/>
+            <path d="M40 120 L180 40 M320 110 L180 40" stroke="#f2a93b" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+            <g><rect x="52" y="116" width="10" height="14" fill="#e8553d"/><rect x="72" y="106" width="10" height="14" fill="#f2a93b"/><rect x="92" y="96" width="10" height="14" fill="#fff"/><rect x="112" y="86" width="10" height="14" fill="#3b9d9a"/>
+            <rect x="238" y="86" width="10" height="14" fill="#3b9d9a"/><rect x="258" y="96" width="10" height="14" fill="#fff"/><rect x="278" y="106" width="10" height="14" fill="#f2a93b"/><rect x="298" y="116" width="10" height="14" fill="#e8553d"/></g>
+          </svg>
+        </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+          <div class="search-field">
+            <label for="filter-keyword">Landmark or Street</label>
+            <input type="text" id="filter-keyword" autocomplete="off" placeholder="e.g., Sanepa, Patan Dhoka, Maitidevi..." />
+          </div>
+
+          <div class="search-field">
+            <label for="filter-area">Neighborhood</label>
+            <select id="filter-area">
+              <option value="all">All Kathmandu Valley</option>
+              <option value="Lalitpur">Lalitpur (Sanepa / Jhamsikhel)</option>
+              <option value="Patan">Patan / Kupondole</option>
+              <option value="Baneshwor">Baneshwor / Maitidevi / Tinkune</option>
+              <option value="Thamel">Baluwatar / Lazimpat / Thamel</option>
+              <option value="Kirtipur">Kirtipur / TU Area</option>
+              <option value="Chabahil">Chabahil / Boudha</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="filter-type">Property Type</label>
+            <select id="filter-type">
+              <option value="all">All (Hostels, Flats & Rooms)</option>
+              <option value="Hostel">Hostel (With Meals)</option>
+              <option value="Flat">Flat (1BHK / 2BHK / Studio)</option>
+              <option value="Rooms">All Rooms (Private &amp; Shared)</option>
+              <option value="Private Room">Private Room</option>
+              <option value="Shared Room">Shared Room</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="filter-budget">Max Rent: <strong id="budget-display">Rs. 35,000</strong>/mo</label>
+            <input type="range" id="filter-budget" min="6000" max="35000" step="500" value="35000" />
+          </div>
+
+          <button class="btn btn-outline" id="reset-filters-btn" type="button">Reset</button>
+        </div>
+
+        <div class="hero-stats-strip" id="hero-stats-strip"></div>
+      </div>
+    </section>
+
+    <!-- Listings Grid -->
+    <section class="listings-section container">
+      <div class="section-header">
+        <div>
+          <h2>Available Hostels, Flats & Rooms</h2>
+          <p class="muted" id="results-summary">Showing verified places across Kathmandu</p>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="type-pills" id="quick-type-pills">
+            <button type="button" class="type-pill active" data-qtype="all">All</button>
+            <button type="button" class="type-pill" data-qtype="Hostel">Hostels</button>
+            <button type="button" class="type-pill" data-qtype="Flat">Flats</button>
+            <button type="button" class="type-pill" data-qtype="Rooms">Rooms</button>
+          </div>
+
+          <button class="btn btn-outline btn-sm" id="open-compare-btn" type="button">
+            Compare (<span id="compare-count">0</span>/3)
+          </button>
+
+          <div class="sort-control">
+            <label for="sort-select">Sort:</label>
+            <select id="sort-select">
+              <option value="featured">Verified First</option>
+              <option value="price-asc">Rent: Low to High</option>
+              <option value="price-desc">Rent: High to Low</option>
+              <option value="rating">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="listings-grid"></div>
+    </section>
+
+    <section class="how container" aria-labelledby="how-title">
+      <h2 id="how-title">How Aavas works</h2>
+      <div class="how-grid">
+        <div class="how-step"><span class="how-n">1</span><h3>Look around</h3><p>Filter by area, budget and type. Every owner is checked by our team before they can publish.</p></div>
+        <div class="how-step"><span class="how-n">2</span><h3>Visit in person</h3><p>Book a time that suits you and see the place before you pay anything.</p></div>
+        <div class="how-step"><span class="how-n">3</span><h3>Pay safely</h3><p>Your deposit waits in eSewa escrow. It only goes to the owner when you confirm you have moved in.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: SAVED WISHLIST -->
+  <section id="view-saved" class="view-section container">
+    <div class="section-header">
+      <div>
+        <h2>Your Saved Places</h2>
+        <p class="muted">Keep track of hostels, flats, and rooms you want to visit this week.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" id="clear-saved-btn" type="button">Clear All</button>
+    </div>
+    <div class="listings-grid" id="saved-listings-grid"></div>
+  </section>
+
+  <!-- VIEW 3: BOOKINGS & SCHEDULED VISITS -->
+  <section id="view-bookings" class="view-section container">
+    <div class="section-header">
+      <div>
+        <h2>Escrow Bookings & Visits</h2>
+        <p class="muted">Your eSewa-protected deposits and scheduled walk-throughs.</p>
+      </div>
+    </div>
+
+    <div class="escrow-banner">
+      <div class="escrow-icon-box" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <strong>How Aavas eSewa Escrow keeps your deposit safe</strong>
+        <p class="muted">
+          When you reserve a hostel bed or flat, your deposit stays held in escrow—not sent directly to the owner. Inspect the place in person, then click <em>Confirm Move-In</em> to release it, or cancel for a full refund if things don't match the listing.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="sub-section-title">Escrow Deposit Transactions</h3>
+    <div id="tenant-bookings-list" class="bookings-stack"></div>
+
+    <h3 class="sub-section-title" style="margin-top: 32px;">Scheduled Property Visits</h3>
+    <div id="scheduled-visits-list" class="bookings-stack"></div>
+  </section>
+
+  <!-- VIEW 4: LANDLORD HUB -->
+  <section id="view-landlord" class="view-section container">
+    <div id="landlord-auth-guard" class="auth-guard-banner" style="display: none;">
+      <div>
+        <strong>Viewing Demo Landlord Hub</strong>
+        <p class="muted">Sign in with an admin-verified Landlord account, or send a request to our admin team to list your hostel or flat.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="landlord-login.html" class="btn btn-primary btn-sm">Landlord Sign In</a>
+        <button type="button" class="btn btn-outline btn-sm" id="request-landlord-modal-btn">Message Admin for Landlord Access</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <h2>Landlord Management Hub</h2>
+        <p class="muted" id="landlord-welcome">Manage your hostels, flats, occupancy, and eSewa escrow payouts.</p>
+      </div>
+      <button class="btn btn-primary" id="open-add-listing-btn">+ List a Hostel, Flat or Room</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Active Listings</span>
+        <strong class="kpi-value" id="kpi-listings">0</strong>
+        <span class="kpi-sub">Hostels, flats & rooms</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Held in Escrow</span>
+        <strong class="kpi-value text-amber" id="kpi-escrow">Rs. 0</strong>
+        <span class="kpi-sub">Waiting on tenant move-in</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Released Payouts</span>
+        <strong class="kpi-value text-green" id="kpi-released">Rs. 0</strong>
+        <span class="kpi-sub">Settled to eSewa wallet</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Open Units / Beds</span>
+        <strong class="kpi-value" id="kpi-beds">0</strong>
+        <span class="kpi-sub">Currently available</span>
+      </div>
+    </div>
+
+    <div class="landlord-grid">
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        <div class="panel">
+          <h3>Escrow Booking Requests</h3>
+          <div id="landlord-bookings-list" class="bookings-stack"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Your Property Inventory</h3>
+          <div id="landlord-inventory-list" class="bookings-stack"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="add-listing-panel">
+        <h3>Publish a New Listing</h3>
+        <form id="new-listing-form" class="stacked-form">
+          <div class="form-group">
+            <label for="new-title">Property Title</label>
+            <input type="text" id="new-title" placeholder="e.g., Bright 2BHK Flat in Imadol" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-area">Neighborhood</label>
+              <select id="new-area" required>
+                <option value="Lalitpur">Lalitpur</option>
+                <option value="Patan">Patan</option>
+                <option value="Baneshwor">Baneshwor</option>
+                <option value="Thamel">Thamel / Baluwatar</option>
+                <option value="Kirtipur">Kirtipur</option>
+                <option value="Chabahil">Chabahil</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-type">Property Type</label>
+              <select id="new-type" required>
+                <option value="Hostel">Hostel</option>
+                <option value="Flat">Flat</option>
+                <option value="Rooms">All Rooms (Private &amp; Shared)</option>
+              <option value="Private Room">Private Room</option>
+                <option value="Shared Room">Shared Room</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-price">Monthly Rent (NPR)</label>
+              <input type="number" id="new-price" min="4000" max="60000" step="500" placeholder="18000" required />
+            </div>
+            <div class="form-group">
+              <label for="new-beds">Available Beds / Units</label>
+              <input type="number" id="new-beds" min="1" max="50" value="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="new-specs">Quick Specs</label>
+            <input type="text" id="new-specs" placeholder="e.g., 2 Bedrooms • Living Hall • 2nd Floor" required />
+          </div>
+
+          <div class="form-group">
+            <label for="new-landmark">Nearest Landmark</label>
+            <input type="text" id="new-landmark" placeholder="e.g., 5 mins walk from Sanepa Chowk" required />
+          </div>
+
+          <div class="form-group">
+            <label for="new-rules">House Rules / Notes</label>
+            <input type="text" id="new-rules" value="Independent gate key • Quiet after 10:30 PM" required />
+          </div>
+
+          <div class="form-group">
+            <label for="new-amenities">Amenities (comma-separated)</label>
+            <input type="text" id="new-amenities" value="Private Kitchen, Fiber WiFi, Hot Water, Bike Parking" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Publish Listing</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIVERSAL MODAL -->
+  <div class="modal-backdrop" id="booking-modal" aria-hidden="true">
+    <div class="modal-card" id="modal-card-box" role="dialog" aria-modal="true" aria-label="Details">
+      <button class="modal-close" id="close-modal-btn" aria-label="Close modal">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Aavas</strong> — Kathmandu hostels, flats & rooms without middlemen.</p>
+      <div class="footer-links">
+        <a href="login.html" class="footer-link">User Sign In</a>
+        <a href="signup.html" class="footer-link">Sign Up</a>
+        <a href="landlord-login.html" class="footer-link">Landlord Login</a>
+        <a href="admin.html" class="footer-link">Admin Console</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

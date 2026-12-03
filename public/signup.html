@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0a6362" />
+  <title>Create User Account — Aavas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="flag-stripe" aria-hidden="true"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-text">Aavas</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Explore Stays</a>
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+        <a href="landlord-login.html" class="btn btn-outline btn-sm">Landlord Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="auth-layout container">
+    <aside class="auth-showcase">
+      <span class="showcase-pill">Kathmandu Housing Made Simple</span>
+      <h1>Create a free user account to save places and book safely.</h1>
+      <p>
+        Whether you're hunting for a clean boys or girls hostel, a quiet 2BHK flat in Lalitpur, or a single room near Ring Road—everything starts here.
+      </p>
+
+      <div class="trust-cards">
+        <div class="trust-mini-card">
+          <strong>Protected by eSewa Escrow</strong>
+          <p>Your booking deposit stays held safely until you inspect the place and confirm move-in.</p>
+        </div>
+        <div class="trust-mini-card">
+          <strong>Verified Landlords Only</strong>
+          <p>Every property owner is manually verified by our admin team before they can publish listings.</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="auth-card">
+      <div class="auth-card-header">
+        <span class="role-tag role-user">User Registration</span>
+        <h2>Sign up on Aavas</h2>
+        <p class="muted">Public registration creates a standard user account.</p>
+      </div>
+
+      <!-- Clear Note: Message Admin to Become Landlord -->
+      <div class="admin-landlord-note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#824912" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <strong>Want to become a Landlord?</strong>
+          <p>
+            You can only sign up as a normal user here. To become a verified landlord and list your hostel or flat, please message our admin at
+            <a href="mailto:admin@aavas.com?subject=Become%20a%20Landlord%20on%20Aavas" class="text-link">admin@aavas.com</a>
+            (WhatsApp: <strong>+977-9801000001</strong>) or
+            <a href="#" id="open-admin-msg-link" class="text-link">send a landlord request directly</a>.
+          </p>
+        </div>
+      </div>
+
+      <div id="signup-alert" class="auth-alert" style="display: none;"></div>
+
+      <form id="signup-form" class="stacked-form">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" autocomplete="name" placeholder="e.g., Suman Adhikari" required />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" autocomplete="username" placeholder="e.g., suman_a" pattern="[A-Za-z0-9_.\-]{3,20}" title="3 to 20 letters, numbers, dots, dashes or underscores" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="signup-phone">Mobile Number (10 digits)</label>
+            <input
+              type="tel"
+              id="signup-phone" autocomplete="tel" inputmode="numeric"
+              placeholder="98XXXXXXXX"
+              pattern="[0-9]{10}"
+              title="Enter a valid 10-digit Nepali mobile number"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <input type="email" id="signup-email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="signup-password" autocomplete="new-password" minlength="6" placeholder="Min. 6 characters" required />
+              <button type="button" class="toggle-pass" data-target="signup-password">Show</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <input type="password" id="signup-confirm" autocomplete="new-password" minlength="6" placeholder="Repeat password" required />
+          </div>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="agree-terms" required />
+          <span>I agree to Aavas's Zero-Brokerage Policy and eSewa Escrow Terms.</span>
+        </label>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Create User Account</button>
+      </form>
+
+      <p class="auth-switch-note">
+        Already have an account? <a href="login.html" class="text-link">Sign in here</a> •
+        Approved landlord? <a href="landlord-login.html" class="text-link">Landlord Login</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Inline Modal to Send Landlord Request to Admin -->
+  <div class="modal-backdrop" id="admin-request-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Request landlord access">
+      <button class="modal-close" id="close-req-modal" aria-label="Close">&times;</button>
+      <h2 style="margin-bottom: 6px;">Message Admin for Landlord Access</h2>
+      <p class="muted" style="margin-bottom: 16px;">Your request goes straight to the Aavas Admin Console for verification.</p>
+      <form id="direct-landlord-req-form" class="stacked-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="req-name">Your Full Name</label>
+            <input type="text" id="req-name" autocomplete="name" placeholder="e.g., Bikash Shrestha" required />
+          </div>
+          <div class="form-group">
+            <label for="req-phone">Mobile Number</label>
+            <input type="tel" id="req-phone" autocomplete="tel" inputmode="numeric" placeholder="98XXXXXXXX" pattern="[0-9]{10}" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="req-email">Account Email</label>
+            <input type="email" id="req-email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="req-area">Neighborhood</label>
+            <select id="req-area">
+              <option value="Lalitpur">Lalitpur</option>
+              <option value="Patan">Patan</option>
+              <option value="Baneshwor">Baneshwor</option>
+              <option value="Thamel">Thamel / Baluwatar</option>
+              <option value="Kirtipur">Kirtipur</option>
+              <option value="Chabahil">Chabahil</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="req-property">Hostel / Flat Building Name</label>
+          <input type="text" id="req-property" placeholder="e.g., Imadol Green View Flats" required />
+        </div>
+        <div class="form-group">
+          <label for="req-message">Message to Admin</label>
+          <textarea id="req-message" placeholder="Tell us how many rooms/flats you own and your preferred verification time." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Request to Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

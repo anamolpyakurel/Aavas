@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0a6362" />
+  <title>Landlord Login — Aavas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="flag-stripe" aria-hidden="true"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-text">Aavas</span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Back to Marketplace</a>
+        <a href="signup.html" class="btn btn-outline btn-sm">User Sign Up</a>
+        <a href="admin.html" class="btn btn-outline btn-sm">Admin Console</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="auth-layout container">
+    <aside class="auth-showcase">
+      <span class="showcase-pill">Verified Property Owners</span>
+      <h1>Manage your hostels, flats, and escrow payouts in one place.</h1>
+      <p>
+        List your vacant rooms and flats, keep your bed count up to date, and get paid through eSewa once a tenant moves in.
+      </p>
+
+      <ul class="showcase-list">
+        <li>
+          <span class="check-icon">✓</span>
+          <div>
+            <strong>Serious inquiries only</strong>
+            <span>Tenants commit deposits into eSewa escrow before locking a unit.</span>
+          </div>
+        </li>
+        <li>
+          <span class="check-icon">✓</span>
+          <div>
+            <strong>Admin-verified trust badge</strong>
+            <span>Every landlord is verified by Aavas admins so renters trust your listing immediately.</span>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="auth-card">
+      <div class="auth-card-header">
+        <span class="role-tag role-landlord">Landlord Portal</span>
+        <h2>Sign in to Landlord Hub</h2>
+        <p class="muted">Use the username, mobile number or email our team approved.</p>
+      </div>
+
+      <div id="auth-alert" class="auth-alert" style="display: none;"></div>
+
+      <form id="landlord-login-form" class="stacked-form">
+        <div class="form-group">
+          <label for="login-identifier">Username, Mobile or Email</label>
+          <input type="text" id="login-identifier" autocomplete="username" placeholder="e.g., landlord1" required />
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="login-password">Password</label>
+            <a href="#" class="text-link" id="forgot-pass-link">Forgot password?</a>
+          </div>
+          <div class="password-wrapper">
+            <input type="password" id="login-password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="toggle-pass" data-target="login-password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In to Landlord Hub</button>
+      </form>
+
+      <div class="auth-divider"><span>Not a verified landlord yet?</span></div>
+
+      <div class="admin-landlord-note" style="margin-bottom: 0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#824912" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <div>
+          <strong>Need Landlord Access?</strong>
+          <p>
+            Public sign-up is for users only. Message our admin at
+            <a href="mailto:admin@aavas.com?subject=Landlord%20Account%20Request" class="text-link">admin@aavas.com</a>
+            or visit <a href="signup.html" class="text-link">Sign Up</a> to submit a landlord verification request.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

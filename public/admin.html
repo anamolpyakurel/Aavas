@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0a6362" />
+  <title>Aavas Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ADMIN LOGIN GATE (Shown if not signed in as role === 'admin') -->
+  <div id="admin-gate" class="admin-gate" style="display: none;">
+    <div class="admin-gate-card">
+      <div class="admin-gate-badge">Internal Operations • Restricted</div>
+      <h1>Aavas Admin Console</h1>
+      <p class="sub">Sign in with an administrator account to manage users, landlord approvals, listings, and escrow disputes.</p>
+
+      <div id="admin-login-alert" class="adm-alert" style="display: none;"></div>
+
+      <form id="admin-login-form" class="adm-form">
+        <div class="adm-field">
+          <label for="adm-id">Username, Email or Mobile</label>
+          <input type="text" id="adm-id" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="adm-field">
+          <label for="adm-pass">Password</label>
+          <input type="password" id="adm-pass" autocomplete="current-password" placeholder="Enter admin password" required />
+        </div>
+        <button type="submit" class="adm-btn adm-btn-primary" style="justify-content:center; padding: 11px;">
+          Sign In to Admin Console
+        </button>
+      </form>
+      <div style="margin-top:18px;"><a href="index.html" class="back-link">Back to Aavas</a></div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONSOLE SHELL (Completely Different Layout from Consumer Site) -->
+  <div id="admin-shell" class="admin-shell" style="display: none;">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <span class="sidebar-brand-title">Aavas</span>
+        <span class="sidebar-brand-sub">Admin console</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-btn active" data-panel="overview">
+          <span>Overview & Health</span>
+        </button>
+        <button class="sidebar-btn" data-panel="requests">
+          <span>Landlord Requests</span>
+          <span class="sidebar-count alert" id="side-count-requests">0</span>
+        </button>
+        <button class="sidebar-btn" data-panel="users">
+          <span>User Directory</span>
+          <span class="sidebar-count" id="side-count-users">0</span>
+        </button>
+        <button class="sidebar-btn" data-panel="listings">
+          <span>Hostels, Flats & Rooms</span>
+          <span class="sidebar-count" id="side-count-listings">0</span>
+        </button>
+        <button class="sidebar-btn" data-panel="escrow">
+          <span>Escrow Ledger</span>
+          <span class="sidebar-count" id="side-count-escrow">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-operator-box">
+          <strong id="adm-operator-name">Admin</strong>
+          <span id="adm-operator-email"></span>
+        </div>
+        <a href="index.html" class="adm-btn adm-btn-dark" style="justify-content:center;">View public site</a>
+        <button type="button" class="adm-btn adm-btn-outline" id="adm-reset-btn" style="justify-content:center;">Reset Demo Data</button>
+        <button type="button" class="adm-btn adm-btn-danger" id="adm-logout-btn" style="justify-content:center;">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <h2 id="adm-page-title">Platform Overview</h2>
+          <p id="adm-page-sub">Live snapshot of Aavas Kathmandu users, properties, and eSewa escrow holdings.</p>
+        </div>
+        <div class="adm-actions">
+          <span class="adm-badge adm-badge-green">All systems running</span>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- PANEL 1: OVERVIEW -->
+        <section id="panel-overview" class="admin-section active">
+          <div class="adm-kpi-grid" id="adm-kpi-grid"></div>
+
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>Pending Landlord Approval Queue</h3>
+              <button type="button" class="adm-btn adm-btn-outline" data-jump="requests">Manage All Requests →</button>
+            </div>
+            <div class="adm-table-wrap" id="overview-requests-table"></div>
+          </div>
+
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>Listings Awaiting Verification</h3>
+              <button type="button" class="adm-btn adm-btn-outline" data-jump="listings">Open Inventory →</button>
+            </div>
+            <div class="adm-table-wrap" id="overview-unverified-table"></div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: LANDLORD REQUESTS -->
+        <section id="panel-requests" class="admin-section">
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>Landlord Upgrade Messages</h3>
+              <span class="adm-sub">Approving automatically promotes the user account to Landlord</span>
+            </div>
+            <div class="adm-table-wrap" id="adm-requests-table"></div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: USER DIRECTORY -->
+        <section id="panel-users" class="admin-section">
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>All Accounts (Admins, Landlords & Users)</h3>
+              <div class="adm-filter-bar">
+                <input type="text" id="adm-user-search" placeholder="Search name, phone, email..." />
+                <select id="adm-user-role-filter">
+                  <option value="all">All Roles</option>
+                  <option value="admin">Admins</option>
+                  <option value="landlord">Landlords</option>
+                  <option value="user">Users</option>
+                </select>
+              </div>
+            </div>
+            <div class="adm-table-wrap" id="adm-users-table"></div>
+          </div>
+        </section>
+
+        <!-- PANEL 4: LISTINGS MODERATION -->
+        <section id="panel-listings" class="admin-section">
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>All Marketplace Properties (Hostels, Flats & Rooms)</h3>
+              <div class="adm-filter-bar">
+                <select id="adm-listing-type-filter">
+                  <option value="all">All Types</option>
+                  <option value="Hostel">Hostels</option>
+                  <option value="Flat">Flats</option>
+                  <option value="Private Room">Private Rooms</option>
+                  <option value="Shared Room">Shared Rooms</option>
+                </select>
+              </div>
+            </div>
+            <div class="adm-table-wrap" id="adm-listings-table"></div>
+          </div>
+        </section>
+
+        <!-- PANEL 5: ESCROW LEDGER -->
+        <section id="panel-escrow" class="admin-section">
+          <div class="adm-panel">
+            <div class="adm-panel-head">
+              <h3>eSewa Escrow Oversight & Dispute Resolution</h3>
+            </div>
+            <div class="adm-table-wrap" id="adm-escrow-table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="adm-toast" class="adm-toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
